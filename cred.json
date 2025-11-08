@@ -1,13 +1,13 @@
 {
- "type": "service_account",
- "project_id": "studio-6188520353-fd2ce",
- "private_key_id": "2eed6ca032ceea15cf447ad70d50dc48e73a89e0",
- "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvwIBADANBgkqhkiG9w0BAQEFAASCBKkwggSlAgEAAoIBAQDdby90qqz/LZ8P\nAHEoSevxBK5mbAjyFhh75j11LnP3kft/vstdVxOTzQk5+i0KFbmU6aFbGshEttOD\nPJbBmbApCYTRAoPyn+TV6YJTDLBoQCgt65iE9kyX3T93Hv/TOGNIs0wswK3L61N+\nj9N+FVkpQtt7E7Mh1vl+nSNKsMGDTANObqlYu2ukVEkAwZ0d8UROUAPJhHDmsFuy\nFJysLHc17iifPG15GHw0yzsqAIYXdyuWYtEtiurK8lDV9nudNwQwx8QdkyYGxmXe\n2uV5uwguYxZd0AJO63A8WFAzmecDBO99qEJZfL9NYcxHmvqZ/MwgFV55288Kv3Yz\nvvOR/UJdAgMBAAECggEAB5GFTbeHsjEc/qZFN9tO9S3zyAxpQdz/eTylXRv5Wrzi\nm7spuEcBpEudxR2H7JBRh4V0vmhr7+1PzWyEuplGLCDnKT2sxN4yNB2HFs+YN/f5\nZ5hl3iWM+KPXR3sHw3Bp9FIsiFsNlaq1b936nJSeN4rRdaN2u/FdFbbJPgRMmPAv\n2+zvF+RRMvYWD9KDxD1n196pEiDwF8+oO0rt0Xu0O/jaw6RV8lEuzRUnu7rj87qg\n/KKYAdFGc2YzjnfC1B8QOMHV4fcyWh0ZLEBrEGYu7A4LPAwrBaW7uC4+vRsf7wpl\noz1YxVnjM2S4X/syc5MUBn3ovpm1vn9ighMwlrbYAQKBgQD/Xtm4OD62dq/Bgl2M\n3w9vBTLUDUItZYBNaKhD06dxHi3J4KxksaKQuw9sXSzjda/lOkgLYrVhisf7sUqe\nrImECCaGVk434yNMc/kramkSIjU54fYYl4lGXyxhAswfySgpve5hymFJfOhcigOW\nB6dwtPBxIDRw+y3ll0qyfPw2qQKBgQDd+ut0O4aj46rP9hiujzSRBorLEuLsj9hH\njLgbFZpQL9sHX5RslxpdC5EzRTZqGqBV/JwSFpLDOw/wCcckuZq38129WA9ogPUC\nZ/UBR90Cl39QW+tkBez6jzuZx3KwHxTsa0VN9wgyd8w0sGIWFVvNhloLAZoSJsD+\nKJpZjNcilQKBgQCQAY/rJ6SNxn40NGzGzN7qL1dLZzKjYPKqNFN29DsfOfJ+PjlZ\nCybuUN5QsHZoymvnaydHbGF2YQmHMKIwuoFNuD7pUHAJagf0zA194yLfO/Uh7/+U\nPJgH3BGtnyM25XvFljqAYNzd0RdDX/zHtQdCMnbIhG2uLKbkKp3P61VbCQKBgQDJ\nyUn2XBI1s0TYTNb8/5MCbpcGqUF9V/l8eS/29vlTAV2y4zDyUZ2WjWhN2hHv/Apa\ngAqD6t8499yyEMFl4g8CPwmskHtZPTj8GfI/WstOitch/p0JTNWyozfDv+nCrk5/\n57eVewWJkxsfnmNbvci5GPOLY8Zhz7bKk7BTzVLXzQKBgQCuAFpcKCksk5rPGYlm\nC4K4Hvb7/bShk7jqOEvKytfzCfgWOQ4oio/kt6gyz5Q99x5gHJFW3c8+MnF8M+Kw\nwjwcxOFJaDshdfJKIH8ZRHPRT/KtN4j1FSBF3k4u1p0QOSasCuXjElj3kkAL5ViC\n5Js7T30Kr3Q0uCdNs4MEccPCqg==\n-----END PRIVATE KEY-----\n",
- "client_email": "firebase-adminsdk-fbsvc@studio-6188520353-fd2ce.iam.gserviceaccount.com",
- "client_id": "111846616646404776749",
- "auth_uri": "https://accounts.google.com/o/oauth2/auth",
- "token_uri": "https://oauth2.googleapis.com/token",
- "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
- "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-fbsvc%40studio-6188520353-fd2ce.iam.gserviceaccount.com",
- "universe_domain": "googleapis.com"
+  "type": "service_account",
+  "project_id": "studio-6188520353-fd2ce",
+  "private_key_id": "aea09d16514ae5be4b5be5289a4dd78939209f47",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDOgVm5AtSb2JfH\nxNK/FxLlCyvj8fpQ8L8LajQ12X1ptt5htfmvyoF52HwEtWzoAO6tFb4f2AVK3Bdh\ndIozR6JWAXP8pN10+d4oueGQNLoQNzCsq7PxrHMhPYCQI1xXUCTf0dbu+e6iJNf3\nqTyK3E7G43uO1kcfgFgr5xKVuGGwQyqQNRWk2mvaZBKYwHw/Feb8Tf234oXBV4i0\nSdApKwOeIAZSdAiZnuo/TMRTFmAY7icWB0tW/+EnqHzEllRYpp/tTloybiVPf0Kk\nbbAc6R/frIHYH4Zv/cNaQZeV3mjeqhWMv1t/IuYBKcdXlSB4LXC7zc2y9e2Je7by\n7qR8j7b5AgMBAAECggEAKkKS3beMUnNmBlILbeM3MOvTGNQfjZpjAl9C3YVLcsuj\nYVwoA5dd3VVV9fG53pW4QnAZZzNiS+JUH5PFp35gpJiqB5kmn+Z1liCKHmSH8kMV\nITUHP20y52nKalTuNAkY7rvm8CNyODjxgIOf+evhbDbIBaBo0DPH934TkdO4nCUY\nhgUOx4iBWizQjXwYM6B14jlieimUoqnBZmcplb8+W30k8VYLStDAKN/jUiBFC2hf\nMpnsFvkk3tsOoUBRuyKXgA0lhv8p9a/ZH7xv7/LjKd5BtBkO19Ow332LL4KPIewm\nYXeD/NYKq2r0Zp8ZPU9zcBt0Lfn8maobFXaKnXi47QKBgQDs3onQBTELT6mekrfS\nfUeYhQ3QdUZQKK9sVxV0bAhMdV+cXipuSchy+HSLfBgC1kUaBFeFErdUQTA6e9aS\nzMiMPQsdfU5FidsSsETUk1eoUtJLUzpukM/JfJQsbgNykRZOiR/mXXb9oeVFLztN\nIHSpKFrC4bhokrKW95E0gxmjrQKBgQDfLwMLxsus2euQ/3Dklz3tOEU1FJuOAFV1\nrWe+JvOnE/5g9tweKcHEB+qMHB0FTjNTTY2TPNbo5MW3nYrjWzw9KdgO13qSAbRg\nmOUqE3iQnL/Nv9GLM74OV/bw8gXx6wC1yj4KE3SSfg3Dc1eDid8G1OYGrnCv+HdZ\nKt4Bk1Np/QKBgQDmOeqzMMiZmOVhhnN6+F+lY/WoXsRn1xOidwYYcYSjZBX5MyGE\nrtxQuyL0DDp+T2s8vWmfozBjiTTqM0G8z6RBgneSQx/XwQUYphFQmKHDrjROGGgb\n3U7JJPgUMx3Qtip7TRafXsrv/PKOCzlVXq1lWR7WenQ12BgTWi9dXeuGxQKBgAq9\npnXgoVi2PCIESRiXNsG93YbKcRoKZhJ9v+pk0YEO80UTXFCPTeXzQ5Rune7tbobp\nypB1cxpOOD239UEv2NxQsTc1o453SokDkrPNsBW1lX1/Z8Q9Pz5NeXLrEuIrnyMg\nko/Fk+yg6GSpnmKUNgmMIW3c40t0t7mw2HJW9sK5AoGBAMWWuY1/WOTSyp2AIF16\nKrM2IVBIrVuZZmlwxjMlnXzNicWlHEJX9JF9BaYHC/LCoANPIWewHUTL6SBdgqFH\n/5QPrNTe9VOM8+cAWlHRIrpt8YqNIoKazMNLU+/xMBg2YjBy7vk1AkdxP2to1/l7\ngtPxBjsONytmF3YMzawmpmZq\n-----END PRIVATE KEY-----\n",
+  "client_email": "firebase-adminsdk-fbsvc@studio-6188520353-fd2ce.iam.gserviceaccount.com",
+  "client_id": "111846616646404776749",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-fbsvc%40studio-6188520353-fd2ce.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
 }
