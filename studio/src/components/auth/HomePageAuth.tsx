@@ -32,15 +32,18 @@ export function HomePageAuthCard() {
   const { toast } = useToast();
   const auth = useAuth();
   const firestore = useFirestore();
-  const [username, setUsername] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
   const createUserProfileDocument = async (user: User) => {
     if (!user) return;
     const userDocRef = doc(firestore, 'users', user.uid);
-    const nameParts = user.displayName?.split(' ') || [];
-    const firstName = nameParts[0] || '';
-    const lastName = nameParts.slice(1).join(' ');
+    
+    // For email/password users, displayName might be null initially.
+    // For Google users, it will be populated.
+    const nameParts = user.displayName?.split(' ') || (user.email?.split('@')[0] || '').split('.') || [];
+    const firstName = nameParts[0] || 'New';
+    const lastName = nameParts.slice(1).join(' ') || 'User';
 
     await setDoc(userDocRef, {
       id: user.uid,
@@ -49,20 +52,23 @@ export function HomePageAuthCard() {
       firstName: firstName,
       lastName: lastName,
       createdAt: new Date().toISOString(),
+      newsletter_on: false,
     }, { merge: true });
   };
 
   const handleSuccessfulLogin = (user: User) => {
-    createUserProfileDocument(user);
-    toast({
-      title: 'Successfully signed in!',
-      description: 'Redirecting to your dashboard...',
+    createUserProfileDocument(user).then(() => {
+        toast({
+            title: 'Successfully signed in!',
+            description: 'Redirecting to your dashboard...',
+        });
+        router.push('/dashboard');
     });
-    router.push('/dashboard');
   }
 
   const signInWithGoogle = async () => {
     const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
     try {
       const result = await signInWithPopup(auth, provider);
       handleSuccessfulLogin(result.user);
@@ -76,47 +82,40 @@ export function HomePageAuthCard() {
     }
   };
 
-  const handleAdminLogin = async (e: React.FormEvent) => {
+  const handleEmailLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    
-    const adminEmail = 'cahove16@gmail.com';
-    const adminPassword = 'password';
-
-    if (username !== adminEmail || password !== adminPassword) {
-      toast({
-        title: 'Invalid Credentials',
-        description: 'Please check your username and password.',
-        variant: 'destructive',
-      });
-      return;
+    if (!email || !password) {
+        toast({
+            title: 'Missing Fields',
+            description: 'Please enter both email and password.',
+            variant: 'destructive',
+        });
+        return;
     }
 
     try {
-      const userCredential = await signInWithEmailAndPassword(auth, adminEmail, adminPassword);
+      // First, try to sign in
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
       handleSuccessfulLogin(userCredential.user);
     } catch (error: any) {
+      // If user not found or wrong password, try to create a new user
       if (error.code === 'auth/user-not-found' || error.code === 'auth/invalid-credential') {
         try {
-          const userCredential = await createUserWithEmailAndPassword(auth, adminEmail, adminPassword);
-          handleSuccessfulLogin(userCredential.user);
-        } catch (creationError) {
+          const newUserCredential = await createUserWithEmailAndPassword(auth, email, password);
+          handleSuccessfulLogin(newUserCredential.user);
+        } catch (creationError: any) {
           toast({
-            title: 'Admin Creation Failed',
-            description: 'Could not create the admin account.',
+            title: 'Sign Up Failed',
+            description: creationError.message || 'Could not create a new account.',
             variant: 'destructive',
           });
         }
-      } else if (error.code === 'auth/wrong-password') {
+      } else {
+        // Handle other errors like weak password during sign up attempt (if logic was different)
+        // or other sign-in errors.
         toast({
-          title: 'Invalid Credentials',
-          description: 'Please check your username and password.',
-          variant: 'destructive',
-        });
-      }
-      else {
-        toast({
-          title: 'Admin Login Failed',
-          description: error.message,
+          title: 'Login Failed',
+          description: error.message || 'An unexpected error occurred.',
           variant: 'destructive',
         });
       }
@@ -135,7 +134,7 @@ export function HomePageAuthCard() {
             <Tabs defaultValue="user" className="w-full">
             <TabsList className="grid w-full grid-cols-2">
                 <TabsTrigger value="user">User</TabsTrigger>
-                <TabsTrigger value="admin">Admin</TabsTrigger>
+                <TabsTrigger value="email">Email</TabsTrigger>
             </TabsList>
             <TabsContent value="user" className="pt-4">
                 <Button
@@ -148,15 +147,16 @@ export function HomePageAuthCard() {
                 Continue with Google
                 </Button>
             </TabsContent>
-            <TabsContent value="admin" className="pt-4">
-                <form onSubmit={handleAdminLogin} className="space-y-4">
+            <TabsContent value="email" className="pt-4">
+                <form onSubmit={handleEmailLogin} className="space-y-4">
                 <div className="space-y-2">
-                    <Label htmlFor="username">Username</Label>
+                    <Label htmlFor="email">Email</Label>
                     <Input
-                    id="username"
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
-                    placeholder="cahove16@gmail.com"
+                    id="email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="your@email.com"
                     required
                     />
                 </div>
@@ -172,7 +172,7 @@ export function HomePageAuthCard() {
                     />
                 </div>
                 <Button type="submit" className="w-full">
-                    Login as Admin
+                    Sign In / Sign Up
                 </Button>
                 </form>
             </TabsContent>
