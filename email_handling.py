@@ -4,15 +4,12 @@ from email.message import EmailMessage
 from typing import Dict, Optional
 import datetime
 
-def bigFunction(RECIPIENT_NAME, RECEIVER_EMAIL, EMAIL_TOPICS) -> None:
+def bigFunction(RECIPIENT_NAME, RECEIVER_EMAIL, EMAIL_TOPICS, EMAIL_SUMMARY) -> None:
     SENDER_EMAIL = "brieflynews.ai@gmail.com"
     SENDER_PASSWORD = "soqo oobx wmcy vwcy"
     SMTP_SERVER = "smtp.gmail.com"
     PORT = 587
-    EMAIL_SUMMARY = """
-Today's summary is a big win for Wolves in the league, beating Chelsea by 5 goals! 
-The financial markets also saw a significant drop, with the S&P 500 down 7.5% as Jensen Huang made an unexpected announcement.
-"""
+    EMAIL_SUMMARY = EMAIL_SUMMARY
 
     EMAIL_TOPICS_EDITED = {}
     for topic in EMAIL_TOPICS:
@@ -272,5 +269,6 @@ class EmailHandler:
         self.user_email = user_email
         self.user_name = user_name
 
-    def send(self, content):
-        bigFunction(self.user_name, self.user_email, content)
+
+    def send(self, content, content_summary):
+        bigFunction(self.user_name, self.user_email, content, content_summary)

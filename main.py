@@ -13,6 +13,6 @@ for user in user_data:
     pipeline = Pipeline(user_email, user_topics)
     email_handler = EmailHandler(user_email, user_name)
 
-    summaries = pipeline.run()
-    print(summaries)
-    email_handler.send(summaries)
+    content, content_summary = pipeline.run()
+    print(content, content_summary)
+    email_handler.send(content, content_summary)
