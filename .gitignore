@@ -1,1 +1,5 @@
 OPENROUTER_API_KEY.txt
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
