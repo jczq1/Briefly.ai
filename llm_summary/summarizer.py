@@ -12,7 +12,7 @@ class llm_Summarizer:
         messages = [
             {"role": "system", "content": f"""You are a helpful summarizer bot.
             You provide concise summaries to recent news articles about {topic_name.upper()},
-            which are provided by the user."""},
+            which are provided by the user. Keep your summaries brief and to the point."""},
             {"role": "user", "content": topic_content},
         ]
 
@@ -30,7 +30,7 @@ class llm_Summarizer:
             "response_format": {
             "type": "json_schema",
             "json_schema": {
-                "name": f"{topic_content}_summary",
+                "name": f"{topic_name}_summary",
                 "strict": True,
                 "schema": {
                 "type": "object",
