@@ -1,10 +1,18 @@
 from pipeline import Pipeline
-import firebase_admin
-from firebase_admin import credentials
-from firebase_admin import db 
+from email_handling import EmailHandler
+from data_handling import DataHandler
 
+data_handler = DataHandler()
+user_data = data_handler.fetch_user_category_arrays()
 
-pipeline = Pipeline("user_test")
-email_handler = EmailHandler()
+for user in user_data:
+    user_name = user['firstName']
+    user_email = user['email']
+    user_topics = user['categories']
 
-print(pipeline.run())
+    pipeline = Pipeline(user_email, user_topics)
+    email_handler = EmailHandler(user_email, user_name)
+
+    summaries = pipeline.run()
+    print(summaries)
+    email_handler.send(summaries)

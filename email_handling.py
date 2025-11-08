@@ -14,76 +14,55 @@ Today's summary is a big win for Wolves in the league, beating Chelsea by 5 goal
 The financial markets also saw a significant drop, with the S&P 500 down 7.5% as Jensen Huang made an unexpected announcement.
 """
 
-    EMAIL_TOPICS_EDITED = dict()
+    EMAIL_TOPICS_EDITED = {}
     for topic in EMAIL_TOPICS:
         content = EMAIL_TOPICS[topic]
-        res = ''
-        topic1 = topic
-        while topic1.find('_') != -1:
-            res += topic1[:topic1.find('_')] + ' '
-            topic1 = topic1[topic1.find('_')+1:]
-        res += topic1
-        res1 = ''
-        for word in res.split(' '):
-            res1 += word[0].upper() + word[1:] + ' '
-        res1 = res1[:-1]
+        res = topic.replace("_", " ")
+        res1 = " ".join(word.capitalize() for word in res.split())
         EMAIL_TOPICS_EDITED[res1] = content
-    
-    if __name__ == "__main__":
-        # Define content for email
-        SENDER_ALIAS = "Briefly.ai"
-        RECIPIENT_NAME = "Jonathan Chen" # Personalized greeting
 
-        
+    # --- EMAIL BODY CREATION AND SENDING (runs every time) ---
 
-        # 1. Generate Plain Text Body (Fallback)
-        text_topics = ""
-        for topic, content in EMAIL_TOPICS_EDITED.items():
+    SENDER_ALIAS = "Briefly.ai"
 
-            text_topics += (f"\n\n--- {topic.upper()} ---\n")
-            text_topics += (content)
+    text_topics = ""
+    for topic, content in EMAIL_TOPICS_EDITED.items():
+        text_topics += f"\n\n--- {topic.upper()} ---\n{content}"
 
-        email_text_body = f"""Good Morning {RECIPIENT_NAME},
+    email_text_body = f"""Good Morning {RECIPIENT_NAME},
 
-    {EMAIL_SUMMARY}   
-    
-    {text_topics}
+{EMAIL_SUMMARY}
 
-    ---
-    This is a test email sent automatically from a Python Script.
-    Regards,
-    {SENDER_ALIAS}
-    """
-        
-        # 2. Generate HTML Body (The visually appealing version)
-        email_html_body = generate_html_body(
-            recipient_name=RECIPIENT_NAME,
-            summary=EMAIL_SUMMARY,
-            topics=EMAIL_TOPICS_EDITED,
-            sender_name=SENDER_ALIAS
-        )
+{text_topics}
 
-        temp = ''
-        prev = ''
-        for topic in EMAIL_TOPICS_EDITED:
-            if prev != '':
-                temp += (prev + ", ")
-            prev = topic
-        temp += "and " + prev
-        email_subject = "Your Daily News by Briefly: " + temp
-        
-        # 3. Send the email (It now sends both text and HTML versions)
-        send_email(
-            subject=email_subject,
-            text_body=email_text_body,
-            html_body=email_html_body,
-            receiver_email=RECEIVER_EMAIL,
-            sender_email=SENDER_EMAIL,
-            smtp_server=SMTP_SERVER,
-            port=PORT,
-            sender_password=SENDER_PASSWORD,
-            sender_name=SENDER_ALIAS
-        )    
+---
+This is an automated Briefly.ai summary.
+Regards,
+{SENDER_ALIAS}
+"""
+
+    email_html_body = generate_html_body(
+        recipient_name=RECIPIENT_NAME,
+        summary=EMAIL_SUMMARY,
+        topics=EMAIL_TOPICS_EDITED,
+        sender_name=SENDER_ALIAS
+    )
+
+    temp = ", ".join(list(EMAIL_TOPICS_EDITED.keys())[:-1]) + " and " + list(EMAIL_TOPICS_EDITED.keys())[-1]
+    email_subject = "Your Daily News by Briefly: " + temp
+
+    send_email(
+        subject=email_subject,
+        text_body=email_text_body,
+        html_body=email_html_body,
+        receiver_email=RECEIVER_EMAIL,
+        sender_email=SENDER_EMAIL,
+        smtp_server=SMTP_SERVER,
+        port=PORT,
+        sender_password=SENDER_PASSWORD,
+        sender_name=SENDER_ALIAS
+    )
+
 
 # # --- Configuration ---
 # # IMPORTANT: Use a generated 'App Password' from your email provider (e.g., Google)
