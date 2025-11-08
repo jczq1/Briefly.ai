@@ -1,6 +1,7 @@
 import json
 import os
 import requests
+from newspaper import Article
 
 # --------- Generate API Key ---------
 
@@ -22,24 +23,31 @@ def find_sources(user_email, query, count=10):
     data = r.json()
     # extract URLs and titles
     results = [
-        {"url": item["url"], "title": item["title"], "snippet": item.get("snippet", "")}
+        item["url"]
         for item in data.get("web", {}).get("results", [])
     ]
     
-    script_dir = os.path.dirname(os.path.abspath(__file__))
-    dirname = os.path.join(script_dir, 'scraped_data', user_email)
-    os.makedirs(dirname, exist_ok=True)
-    filename = query
-    file_path = os.path.join(dirname, filename)
-    
-    with open(file_path, "w") as f:
-        for item in results:
-            f.write(str(item) + '\n') 
+    return results
 
 # --------- Scraper ---------
 
-def scrape_articles(user_email):
-    pass
+def scrape_articles(user_email, query, sources):
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    dirname = os.path.join(script_dir, 'scraped_data', user_email)
+    os.makedirs(dirname, exist_ok=True)
+    filename = f"{query}.txt"
+    file = os.path.join(dirname, filename)
+    
+    for url in sources:
+        try:
+            article = Article(url)
+            article.download()
+            article.parse()
+            with open(file, "a", encoding="utf-8") as f:
+                f.write(article.text) 
+        except Exception as e:
+            print(f"Failed to parse {url}: {e}")
+    
 
 # --------- LLM Summarizer ---------
 
@@ -71,6 +79,8 @@ def generate_summaries(user_email):
 # --------- Define Pipeline ---------
 
 class Pipeline:
+    urls = {}
+    
     def __init__(self, user_email):
         self.user_email = user_email
 
