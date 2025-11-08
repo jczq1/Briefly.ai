@@ -1,0 +1,207 @@
+/**
+ * @fileoverview Firestore Security Rules for Briefly .ai
+ *
+ * Core Philosophy:
+ * This ruleset enforces a strict user-ownership model for personal data while allowing public read access to shared content. All write operations require authentication and proper authorization.
+ *
+ * Data Structure:
+ * - /users/{userId}: Stores user profiles. Only the authenticated user can read or write their own profile.
+ * - /categories/{categoryId}: Stores predefined categories for news articles. Publicly readable.
+ * - /users/{userId}/userCategories/{userCategoryId}: Stores the association between a user and their selected categories. Only the authenticated user can manage their own category selections.
+ * - /articles/{articleId}: Stores news articles. Publicly readable.
+ * - /users/{userId}/newsletters/{newsletterId}: Stores newsletters generated for each user. Only the authenticated user can access their own newsletters.
+ * - /templates/{templateId}: Stores predefined templates with pre-selected categories. Publicly readable.
+ *
+ * Key Security Decisions:
+ * - User listing is disallowed.
+ * - Public read access is granted for categories, articles, and templates.
+ * - All write operations require user authentication.
+ *
+ * Denormalization for Authorization:
+ * - The `Newsletter` collection denormalizes the `userId` to ensure authorization independence. This avoids costly `get()` operations during security checks.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Manages user profiles. Only the authenticated user can read or write their own profile.
+     * @path /users/{userId}
+     * @allow (create) User with ID 'user123' can create their profile. (auth.uid == 'user123')
+     * @allow (get) User with ID 'user123' can read their profile. (auth.uid == 'user123')
+     * @allow (update) User with ID 'user123' can update their profile. (auth.uid == 'user123')
+     * @allow (delete) User with ID 'user123' can delete their profile. (auth.uid == 'user123')
+     * @deny (create) User with ID 'user456' cannot create a profile with ID 'user123'. (auth.uid != 'user123')
+     * @deny (get) User with ID 'user456' cannot read the profile of user 'user123'. (auth.uid != 'user123')
+     * @deny (update) User with ID 'user456' cannot update the profile of user 'user123'. (auth.uid != 'user123')
+     * @deny (delete) User with ID 'user456' cannot delete the profile of user 'user123'. (auth.uid != 'user123')
+     * @principle Enforces document ownership for all operations on user profiles.
+     */
+    match /users/{userId} {
+      // Helper function to check if the user is signed in
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      // Helper function to check if the user is the owner of the document
+      function isOwner(userId) {
+        return isSignedIn() && request.auth.uid == userId;
+      }
+
+      // Helper function to check if the user is the owner of the existing document
+      function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
+      }
+
+      // Allow the user to create their own profile if the userId matches their auth.uid
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+
+      // Allow the user to get their own profile
+      allow get: if isOwner(userId);
+
+      // Allow the user to update their own profile
+      allow update: if isOwner(userId);
+
+      // Allow the user to delete their own profile
+      allow delete: if isExistingOwner(userId);
+
+      // Do not allow listing of users
+      allow list: if false;
+    }
+
+    /**
+     * @description Manages predefined categories for news articles. Publicly readable, but not writable by clients.
+     * @path /categories/{categoryId}
+     * @allow (get) Any user can read any category.
+     * @allow (list) Any user can list categories.
+     * @deny (create) No user can create categories.
+     * @deny (update) No user can update categories.
+     * @deny (delete) No user can delete categories.
+     * @principle Allows public read access, restricts write access.
+     */
+    match /categories/{categoryId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    /**
+     * @description Manages the association between a user and the categories they are interested in. Only the authenticated user can manage their own category selections.
+     * @path /users/{userId}/userCategories/{userCategoryId}
+     * @allow (create) User with ID 'user123' can create a category association under their profile. (auth.uid == 'user123')
+     * @allow (get) User with ID 'user123' can read a category association under their profile. (auth.uid == 'user123')
+     * @allow (update) User with ID 'user123' can update a category association under their profile. (auth.uid == 'user123')
+     * @allow (delete) User with ID 'user123' can delete a category association under their profile. (auth.uid == 'user123')
+     * @deny (create) User with ID 'user456' cannot create a category association under the profile of user 'user123'. (auth.uid != 'user123')
+     * @deny (get) User with ID 'user456' cannot read a category association under the profile of user 'user123'. (auth.uid != 'user123')
+     * @deny (update) User with ID 'user456' cannot update a category association under the profile of user 'user123'. (auth.uid != 'user123')
+     * @deny (delete) User with ID 'user456' cannot delete a category association under the profile of user 'user123'. (auth.uid != 'user123')
+     * @principle Enforces document ownership for all operations on user category associations.
+     */
+    match /users/{userId}/userCategories/{userCategoryId} {
+      // Helper function to check if the user is signed in
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      // Helper function to check if the user is the owner of the document
+      function isOwner(userId) {
+        return isSignedIn() && request.auth.uid == userId;
+      }
+
+      // Helper function to check if the user is the owner of the existing document
+      function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
+      }
+
+      // Allow the user to create a userCategory if they are the owner
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+
+      // Allow the user to get a userCategory if they are the owner
+      allow get: if isOwner(userId);
+
+      // Allow the user to list their own userCategories
+      allow list: if isOwner(userId);
+
+      // Allow the user to update a userCategory if they are the owner
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+
+      // Allow the user to delete a userCategory if they are the owner
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Stores news articles with AI-generated summaries. Publicly readable, but not writable by clients.
+     * @path /articles/{articleId}
+     * @allow (get) Any user can read any article.
+     * @allow (list) Any user can list articles.
+     * @deny (create) No user can create articles.
+     * @deny (update) No user can update articles.
+     * @deny (delete) No user can delete articles.
+     * @principle Allows public read access, restricts write access.
+     */
+    match /articles/{articleId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    /**
+     * @description Manages daily newsletters generated for each user. Only the authenticated user can access their own newsletters.
+     * @path /users/{userId}/newsletters/{newsletterId}
+     * @allow (create) User with ID 'user123' can create a newsletter under their profile. (auth.uid == 'user123')
+     * @allow (get) User with ID 'user123' can read a newsletter under their profile. (auth.uid == 'user123')
+     * @allow (update) User with ID 'user123' can update a newsletter under their profile. (auth.uid == 'user123')
+     * @allow (delete) User with ID 'user123' can delete a newsletter under their profile. (auth.uid == 'user123')
+     * @deny (create) User with ID 'user456' cannot create a newsletter under the profile of user 'user123'. (auth.uid != 'user123')
+     * @deny (get) User with ID 'user456' cannot read a newsletter under the profile of user 'user123'. (auth.uid != 'user123')
+     * @deny (update) User with ID 'user456' cannot update a newsletter under the profile of user 'user123'. (auth.uid != 'user123')
+     * @deny (delete) User with ID 'user456' cannot delete a newsletter under the profile of user 'user123'. (auth.uid != 'user123')
+     * @principle Enforces document ownership for all operations on user newsletters.
+     */
+    match /users/{userId}/newsletters/{newsletterId} {
+      // Helper function to check if the user is signed in
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      // Helper function to check if the user is the owner of the document
+      function isOwner(userId) {
+        return isSignedIn() && request.auth.uid == userId;
+      }
+
+      // Helper function to check if the user is the owner of the existing document
+      function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
+      }
+
+      // Allow the user to create a newsletter if they are the owner
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+
+      // Allow the user to get a newsletter if they are the owner
+      allow get: if isOwner(userId);
+
+      // Allow the user to list their own newsletters
+      allow list: if isOwner(userId);
+
+      // Allow the user to update a newsletter if they are the owner
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+
+      // Allow the user to delete a newsletter if they are the owner
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Stores predefined templates with pre-selected categories. Publicly readable, but not writable by clients.
+     * @path /templates/{templateId}
+     * @allow (get) Any user can read any template.
+     * @allow (list) Any user can list templates.
+     * @deny (create) No user can create templates.
+     * @deny (update) No user can update templates.
+     * @deny (delete) No user can delete templates.
+     * @principle Allows public read access, restricts write access.
+     */
+    match /templates/{templateId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+  }
+}

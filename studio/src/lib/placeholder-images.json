@@ -1,0 +1,52 @@
+{
+  "placeholderImages": [
+    {
+      "id": "finance-1",
+      "description": "A bustling stock market floor with screens showing financial data.",
+      "imageUrl": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzdG9jayUyMG1hcmtldHxlbnwwfHx8fDE3NjI1NTAwOTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "stock market"
+    },
+    {
+      "id": "tech-1",
+      "description": "A close-up of a futuristic circuit board with glowing lights.",
+      "imageUrl": "https://images.unsplash.com/photo-1515630278258-407f66498911?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjaXJjdWl0JTIwYm9hcmR8ZW58MHx8fHwxNzYyNTA5MjgxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "circuit board"
+    },
+    {
+      "id": "politics-1",
+      "description": "A grand government building with pillars.",
+      "imageUrl": "https://images.unsplash.com/photo-1523292562811-8fa7962a78c8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxnb3Zlcm5tZW50JTIwYnVpbGRpbmd8ZW58MHx8fHwxNzYyNTUwMzg4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "government building"
+    },
+    {
+      "id": "health-1",
+      "description": "A scientist looking at a sample in a modern laboratory.",
+      "imageUrl": "https://images.unsplash.com/photo-1706054740800-fd756de03632?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzY2llbmNlJTIwbGFib3JhdG9yeXxlbnwwfHx8fDE3NjI2MjU0NjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "science laboratory"
+    },
+    {
+      "id": "sports-1",
+      "description": "A packed stadium during a sports event at night.",
+      "imageUrl": "https://images.unsplash.com/photo-1661730902105-fe637142b864?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzdGFkaXVtJTIwbmlnaHR8ZW58MHx8fHwxNzYyNjI1NDYxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "stadium night"
+    },
+    {
+      "id": "world-1",
+      "description": "A satellite image of Earth from space.",
+      "imageUrl": "https://images.unsplash.com/photo-1661705969607-cde73828023d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxlYXJ0aCUyMHNwYWNlfGVufDB8fHx8MTc2MjU4NjQ5OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "earth space"
+    },
+    {
+      "id": "finance-2",
+      "description": "A person counting money",
+      "imageUrl": "https://images.unsplash.com/photo-1614260937358-94b6ea4b5741?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjb3VudGluZyUyMG1vbmV5fGVufDB8fHx8MTc2MjYyNTQ2Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "counting money"
+    },
+    {
+      "id": "tech-2",
+      "description": "A person using a futuristic computer interface",
+      "imageUrl": "https://images.unsplash.com/photo-1720962158789-9389a4f399da?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxmdXR1cmlzdGljJTIwaW50ZXJmYWNlfGVufDB8fHx8MTc2MjUyMDkxN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "futuristic interface"
+    }
+  ]
+}

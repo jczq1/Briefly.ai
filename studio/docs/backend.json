@@ -1,0 +1,325 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the Briefly .ai application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user entity."
+        },
+        "googleId": {
+          "type": "string",
+          "description": "The Google ID of the user, obtained from Google Login."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address.",
+          "format": "email"
+        },
+        "firstName": {
+          "type": "string",
+          "description": "The user's first name."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The user's last name."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "The date and time the user account was created.",
+          "format": "date-time"
+        },
+        "mode": {
+          "type": "string",
+          "description": "The selected newsletter mode (e.g., 'Finance', 'custom')."
+        },
+        "categories": {
+          "type": "array",
+          "description": "The list of selected news categories or topics.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "newsletter_on": {
+          "type": "boolean",
+          "description": "Indicates whether the user has subscribed to the daily newsletter."
+        }
+      },
+      "required": [
+        "id",
+        "googleId",
+        "email",
+        "firstName",
+        "lastName",
+        "createdAt"
+      ]
+    },
+    "Category": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Category",
+      "type": "object",
+      "description": "Represents a category of interest for news articles.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the category entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the category (e.g., Politics, Finance)."
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "UserCategory": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserCategory",
+      "type": "object",
+      "description": "Represents the association between a user and a category they are interested in.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user category entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N UserCategory)"
+        },
+        "categoryId": {
+          "type": "string",
+          "description": "Reference to Category. (Relationship: Category 1:N UserCategory)"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "categoryId"
+      ]
+    },
+    "Article": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Article",
+      "type": "object",
+      "description": "Represents a news article.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the article entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the article."
+        },
+        "url": {
+          "type": "string",
+          "description": "The URL of the article.",
+          "format": "uri"
+        },
+        "summary": {
+          "type": "string",
+          "description": "AI-generated summary of the article."
+        },
+        "categoryId": {
+          "type": "string",
+          "description": "Reference to Category. (Relationship: Category 1:N Article)"
+        },
+        "publishedAt": {
+          "type": "string",
+          "description": "The date and time the article was published.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "url",
+        "summary",
+        "categoryId",
+        "publishedAt"
+      ]
+    },
+    "Newsletter": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Newsletter",
+      "type": "object",
+      "description": "Represents a daily newsletter generated for a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the newsletter entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Newsletter)"
+        },
+        "date": {
+          "type": "string",
+          "description": "The date the newsletter was generated.",
+          "format": "date-time"
+        },
+        "articleIds": {
+          "type": "array",
+          "description": "References to Articles. (Relationship: Newsletter 1:N Article)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "date",
+        "articleIds"
+      ]
+    },
+    "Template": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Template",
+      "type": "object",
+      "description": "Represents a pre-defined template with pre-selected categories.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the template."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the template (e.g., 'Finance')."
+        },
+        "categoryIds": {
+          "type": "array",
+          "description": "References to Categories. (Relationship: Template 1:N Category)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "categoryIds"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles. Uses path-based ownership for user data. Includes user's Google ID and other profile information.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique ID of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/categories/{categoryId}",
+        "definition": {
+          "entityName": "Category",
+          "schema": {
+            "$ref": "#/backend/entities/Category"
+          },
+          "description": "Stores predefined categories for news articles (e.g., Politics, Finance).",
+          "params": [
+            {
+              "name": "categoryId",
+              "description": "The unique ID of the category."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/userCategories/{userCategoryId}",
+        "definition": {
+          "entityName": "UserCategory",
+          "schema": {
+            "$ref": "#/backend/entities/UserCategory"
+          },
+          "description": "Represents the association between a user and a category they are interested in.  Uses path-based ownership to secure user-category relationships.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique ID of the user."
+            },
+            {
+              "name": "userCategoryId",
+              "description": "The unique ID of the user category relationship."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/articles/{articleId}",
+        "definition": {
+          "entityName": "Article",
+          "schema": {
+            "$ref": "#/backend/entities/Article"
+          },
+          "description": "Stores news articles with AI-generated summaries.",
+          "params": [
+            {
+              "name": "articleId",
+              "description": "The unique ID of the article."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/newsletters/{newsletterId}",
+        "definition": {
+          "entityName": "Newsletter",
+          "schema": {
+            "$ref": "#/backend/entities/Newsletter"
+          },
+          "description": "Stores daily newsletters generated for each user. Uses path-based ownership.  Includes denormalized 'userId' for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique ID of the user."
+            },
+            {
+              "name": "newsletterId",
+              "description": "The unique ID of the newsletter."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/templates/{templateId}",
+        "definition": {
+          "entityName": "Template",
+          "schema": {
+            "$ref": "#/backend/entities/Template"
+          },
+          "description": "Stores predefined templates with pre-selected categories.",
+          "params": [
+            {
+              "name": "templateId",
+              "description": "The unique ID of the template."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to support the Briefly .ai application, focusing on user authentication with Google Login, category selection, template selection, daily newsletter generation, and email subscription management. The structure prioritizes security, scalability, and ease of debugging.  \n\n**Authorization Independence:**\n*   User specific data is stored under `/users/{userId}` to ensure only the authenticated user can access it. No `get()` calls will be required to validate user access. The `UserCategory` and `Newsletter` collections denormalize the `userId` to ensure authorization independence.\n\n**Structural Segregation:**\n*   Each top-level collection (`users`, `categories`, `articles`, `newsletters`, `templates`) contains documents with homogeneous security requirements.\n*   User-specific data (e.g., newsletters) is segregated under the `/users/{userId}` path.\n\n**Access Modeling:**\n*   Private User Data: Path-based ownership is used for user-specific data under `/users/{userId}`.\n\n**QAPs Support:**\n*   List operations are secured by the path-based ownership for user data and explicit roles for administrative functions.\n\n**Invariants:**\n*   The structure supports the integrity of ownership, timestamps, and denormalized data by enforcing clear ownership via path-based structures and explicit field definitions."
+  }
+}
