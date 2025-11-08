@@ -1,5 +1,6 @@
 import json
 import os
+import shutil
 import requests
 from newspaper import Article
 
@@ -72,8 +73,13 @@ def generate_summaries(user_email):
         summaries[topic_name] = topic_summary
 
     summaries = clean(summaries)
+    delete(dirname)
 
     return summaries
+
+def delete(dirname):
+    if os.path.exists(dirname) and os.path.isdir(dirname):
+        shutil.rmtree(dirname)
 
 def clean(summaries):
 
@@ -88,12 +94,12 @@ def clean(summaries):
 # --------- Define Pipeline ---------
 
 class Pipeline:    
-    def __init__(self, user_email):
+    def __init__(self, user_email, user_topics):
         self.user_email = user_email
+        self.user_topics = user_topics
 
     def run(self):
-        user_topics = ["artificial intelligence", "climate change", "space exploration"]
-        for topic in user_topics:
+        for topic in self.user_topics:
             topic_sources = find_sources(self.user_email, topic, count = 10)
             scrape_articles(self.user_email, topic, topic_sources)
         return generate_summaries(self.user_email)
