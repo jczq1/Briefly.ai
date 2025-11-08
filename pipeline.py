@@ -7,11 +7,11 @@ from newspaper import Article
 # --------- Generate API Key ---------
 
 openrouter_api_key_file = open("OPENROUTER_API_KEY.txt", 'r')
-openrouter_api_key = openrouter_api_key_file.read() # This is your API key to use in requests
+openrouter_api_key = openrouter_api_key_file.read()
 openrouter_api_key_file.close()
 
 brave_api_key_file = open("BRAVE_API_KEY.txt", 'r')
-BRAVE_API_KEY = brave_api_key_file.read() # This is your API key to use in requests
+BRAVE_API_KEY = brave_api_key_file.read()
 brave_api_key_file.close()
 
 # --------- Find Sources ---------   
