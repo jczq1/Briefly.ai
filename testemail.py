@@ -4,24 +4,102 @@ from email.message import EmailMessage
 from typing import Dict, Optional
 import datetime
 
-# --- Configuration ---
-# IMPORTANT: Use a generated 'App Password' from your email provider (e.g., Google)
-# Do NOT use your main account password.
-SENDER_EMAIL = "brieflynews.ai@gmail.com"
-SENDER_PASSWORD = "soqo oobx wmcy vwcy"
-RECEIVER_EMAIL = "jc8@andrew.cmu.edu" # Replace with your target recipient email
-SMTP_SERVER = "smtp.gmail.com"
-PORT = 587
-
-# --- Email Content Data ---
-EMAIL_SUMMARY = """
+def bigFunction(RECIPIENT_NAME, RECEIVER_EMAIL, EMAIL_TOPICS) -> None:
+    SENDER_EMAIL = "brieflynews.ai@gmail.com"
+    SENDER_PASSWORD = "soqo oobx wmcy vwcy"
+    SMTP_SERVER = "smtp.gmail.com"
+    PORT = 587
+    EMAIL_SUMMARY = """
 Today's summary is a big win for Wolves in the league, beating Chelsea by 5 goals! 
 The financial markets also saw a significant drop, with the S&P 500 down 7.5% as Jensen Huang made an unexpected announcement.
 """
 
+    EMAIL_TOPICS_EDITED = dict()
+    for topic in EMAIL_TOPICS:
+        content = EMAIL_TOPICS[topic]
+        res = ''
+        topic1 = topic
+        while topic1.find('_') != -1:
+            res += topic1[:topic1.find('_')] + ' '
+            topic1 = topic1[topic1.find('_')+1:]
+        res += topic1
+        res1 = ''
+        for word in res.split(' '):
+            res1 += word[0].upper() + word[1:] + ' '
+        res1 = res1[:-1]
+        EMAIL_TOPICS_EDITED[res1] = content
+    
+    if __name__ == "__main__":
+        # Define content for email
+        SENDER_ALIAS = "Briefly.ai"
+        RECIPIENT_NAME = "Jonathan Chen" # Personalized greeting
+
+        
+
+        # 1. Generate Plain Text Body (Fallback)
+        text_topics = ""
+        for topic, content in EMAIL_TOPICS_EDITED.items():
+
+            text_topics += (f"\n\n--- {topic.upper()} ---\n")
+            text_topics += (content)
+
+        email_text_body = f"""Good Morning {RECIPIENT_NAME},
+
+    {EMAIL_SUMMARY}   
+    
+    {text_topics}
+
+    ---
+    This is a test email sent automatically from a Python Script.
+    Regards,
+    {SENDER_ALIAS}
+    """
+        
+        # 2. Generate HTML Body (The visually appealing version)
+        email_html_body = generate_html_body(
+            recipient_name=RECIPIENT_NAME,
+            summary=EMAIL_SUMMARY,
+            topics=EMAIL_TOPICS_EDITED,
+            sender_name=SENDER_ALIAS
+        )
+
+        temp = ''
+        prev = ''
+        for topic in EMAIL_TOPICS_EDITED:
+            if prev != '':
+                temp += (prev + ", ")
+            prev = topic
+        temp += "and " + prev
+        email_subject = "Your Daily News by Briefly: " + temp
+        
+        # 3. Send the email (It now sends both text and HTML versions)
+        send_email(
+            subject=email_subject,
+            text_body=email_text_body,
+            html_body=email_html_body,
+            receiver_email=RECEIVER_EMAIL,
+            sender_email=SENDER_EMAIL,
+            smtp_server=SMTP_SERVER,
+            port=PORT,
+            sender_password=SENDER_PASSWORD,
+            sender_name=SENDER_ALIAS
+        )    
+
+# # --- Configuration ---
+# # IMPORTANT: Use a generated 'App Password' from your email provider (e.g., Google)
+# # Do NOT use your main account password.
+# SENDER_EMAIL = "brieflynews.ai@gmail.com"
+# SENDER_PASSWORD = "soqo oobx wmcy vwcy"
+# RECEIVER_EMAIL = "jc8@andrew.cmu.edu" # Replace with your target recipient email
+# SMTP_SERVER = "smtp.gmail.com"
+# PORT = 587
+
+# --- Email Content Data ---
+
+
 # Dictionary of topics and their detailed content
 EMAIL_TOPICS: Dict[str, str] = {
-    "Finance Update": "S&P 500 dropped 7.5% today, driven by unexpected inflation data and comments from tech leaders. Analysts suggest a quick recovery is unlikely.",
+    "finance_update": "S&P 500 dropped 7.5% today, driven by unexpected inflation data and comments from tech leaders. Analysts suggest a quick recovery is unlikely.",
     "Premier League": "Wolves secured the league title in a stunning 5-0 victory over Chelsea. Manager Gary O'Neil praised the team's determination and tactical discipline throughout the season.",
     "Tech Trends": "New advancements in quantum computing were announced this week, promising faster processing speeds for secure data transfer in the near future."
 }
@@ -160,7 +238,7 @@ def generate_html_body(recipient_name: str, summary: str, topics: Dict[str, str]
 
 # --- Email Sending Function (Updated) ---
 
-def send_email(subject: str, text_body: str, html_body: str, receiver_email: str, sender_name: str = "Daily Briefing") -> None:
+def send_email(subject: str, text_body: str, html_body: str, receiver_email: str, sender_email: str, smtp_server: str, port: int, sender_password: str, sender_name: str = "Daily Briefing") -> None:
     """
     Sends a multi-part email (text and HTML) using EmailMessage class.
     
@@ -178,7 +256,7 @@ def send_email(subject: str, text_body: str, html_body: str, receiver_email: str
         # 1. Create email message object
         message = EmailMessage()
         message["Subject"] = subject
-        message["From"] = f"{sender_name} <{SENDER_EMAIL}>"
+        message["From"] = f"{sender_name} <{sender_email}>"
         message["To"] = receiver_email
 
         # Set plain text content as a fallback
@@ -188,13 +266,13 @@ def send_email(subject: str, text_body: str, html_body: str, receiver_email: str
         message.add_alternative(html_body, subtype='html')
 
         # 2. Connect to SMTP server to send email
-        print(f"Attempting to connect to {SMTP_SERVER} on port {PORT}...")
+        print(f"Attempting to connect to {smtp_server} on port {port}...")
 
-        with smtplib.SMTP(SMTP_SERVER, PORT) as server:
+        with smtplib.SMTP(smtp_server, port) as server:
             # Start TLS encryption
             server.starttls(context=context)
             # Login
-            server.login(SENDER_EMAIL, SENDER_PASSWORD)
+            server.login(sender_email, sender_password)
             # Use send_message() for EmailMessage object
             server.send_message(message)
 
@@ -208,51 +286,12 @@ def send_email(subject: str, text_body: str, html_body: str, receiver_email: str
     except Exception as e:
         print(f"\nERROR: An unexpected error occurred: {e}")
 
-if __name__ == "__main__":
-    # Define content for email
-    SENDER_ALIAS = "Briefly.ai"
-    RECIPIENT_NAME = "Jonathan Chen" # Personalized greeting
+# bigFunction("Jonathan Goat Chen", "jc8@andrew.cmu.edu", EMAIL_TOPICS)
 
-    # 1. Generate Plain Text Body (Fallback)
-    text_topics = ""
-    for topic, content in EMAIL_TOPICS.items():
-        text_topics += (f"\n\n--- {topic.upper()} ---\n")
-        text_topics += (content)
+class EmailHandler:
+    def __init__(self, user_email, user_name):
+        self.user_email = user_email
+        self.user_name = user_name
 
-    email_text_body = f"""Good Morning {RECIPIENT_NAME},
-
-{EMAIL_SUMMARY}   
-   
-{text_topics}
-
----
-This is a test email sent automatically from a Python Script.
-Regards,
-{SENDER_ALIAS}
-"""
-    
-    # 2. Generate HTML Body (The visually appealing version)
-    email_html_body = generate_html_body(
-        recipient_name=RECIPIENT_NAME,
-        summary=EMAIL_SUMMARY,
-        topics=EMAIL_TOPICS,
-        sender_name=SENDER_ALIAS
-    )
-
-    temp = ''
-    prev = ''
-    for topic in EMAIL_TOPICS:
-        if prev != '':
-            temp += (prev + ", ")
-        prev = topic
-    temp += "and " + prev
-    email_subject = "Your Daily News by Briefly: " + temp
-    
-    # 3. Send the email (It now sends both text and HTML versions)
-    send_email(
-        subject=email_subject,
-        text_body=email_text_body,
-        html_body=email_html_body,
-        receiver_email=RECEIVER_EMAIL,
-        sender_name=SENDER_ALIAS
-    )
+    def send(self, content):
+        bigFunction(self.user_name, self.user_email, content)
