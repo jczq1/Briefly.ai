@@ -1,4 +1,4 @@
-# News Newsletter Generator
+# Daily Newsletter Generator
 
 A Python program that automatically sends personalized email newsletters containing current news based on individual subscriber interests.
 
