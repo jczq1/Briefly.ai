@@ -3,10 +3,18 @@ from email_handling import EmailHandler
 from data_handling import DataHandler
 
 data_handler = DataHandler()
-user_topics = data_handler.fetch_user_category_arrays()
-print(user_topics)
+user_data = data_handler.fetch_user_category_arrays()
 
-# pipeline = Pipeline("user_test", user_topics)
-# email_handler = EmailHandler()
+for user in user_data:
+    user_name = user['firstName']
+    user_email = user['email']
+    user_topics = user['categories']
 
-# print(pipeline.run())
+    pipeline = Pipeline(user_email, user_topics)
+    email_handler = EmailHandler(user_email, user_name)
+
+    summaries = pipeline.run()
+    print(summaries)
+    email_handler.send(summaries)
+
+    print(f"Sent email to {user_email}")

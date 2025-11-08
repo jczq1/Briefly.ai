@@ -27,15 +27,16 @@ def get_all_user_category_arrays():
             data = user_doc.to_dict()
             user_id = user_doc.id
             categories = data.get('categories', [])
+            name = data.get('firstName', [])
+            email = data.get('email', [])
 
-            if categories:
+            if categories and name and email:
                 all_user_category_data.append({
                     'userId': user_id,
-                    'categories': categories
+                    'categories': categories,
+                    'firstName': name,
+                    'email': email,
                 })
-                print(f"User {user_id} has categories: {categories}")
-            else:
-                print(f"User {user_id} has no categories.")
 
         # --- Display results ---
         if not all_user_category_data:
@@ -53,12 +54,8 @@ def get_all_user_category_arrays():
         print(f"An error occurred: {e}")
         return None
 
-if __name__ == "__main__":
-    user_category_arrays = get_all_user_category_arrays()
-
-
-# class DataHandler:
-#     def __init__(self):
-#         pass
-#     def fetch_user_category_arrays(self):
-#         return get_all_user_category_arrays()
+class DataHandler:
+    def __init__(self):
+        pass
+    def fetch_user_category_arrays(self):
+        return get_all_user_category_arrays()
