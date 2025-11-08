@@ -11,7 +11,7 @@ This program connects to a subscriber database and sends customized email newsle
 ### Prerequisites
 
 - Python 3.13
-- Access to subscriber database
+- Access to https://studio--studio-6188520353-fd2ce.us-central1.hosted.app/dashboard
 - Email sending capabilities
 - News API credentials
 
@@ -45,10 +45,23 @@ Update the config file with:
 - API keys
 - Newsletter template settings
 
-## Contributing
+## Acknowledgements
 
-Please read CONTRIBUTING.md for details on contributing to this project.
+### Sophie Li
+- Data Scraping
+- Source Finding
+- Debugging
 
-## License
+### Guilherme Salles 
+- LLM Summary
+- Gen-AI Pipeline
+- General Integration
 
-This project is licensed under the MIT License - see LICENSE.md for details.
+### Jonathan Chen
+- Email Handling
+- Testing
+
+### Christopher Hove
+- Database
+- Website
+- Testing
