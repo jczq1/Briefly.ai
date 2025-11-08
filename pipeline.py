@@ -12,10 +12,7 @@ brave_api_key_file = open("BRAVE_API_KEY.txt", 'r')
 BRAVE_API_KEY = brave_api_key_file.read() # This is your API key to use in requests
 brave_api_key_file.close()
 
-# --------- Find Sources ---------
-def main():
-    find_sources("sopie.soppy", "brain")
-    
+# --------- Find Sources ---------   
 def find_sources(user_email, query, count=10):
     url = "https://api.search.brave.com/res/v1/web/search"
     headers = {"Accept": "application/json", "X-Subscription-Token": BRAVE_API_KEY}
@@ -79,6 +76,3 @@ class Pipeline:
 
     def run(self):
         generate_summaries(self.user_email)
-        
-if __name__ == "__main__":
-    main()
