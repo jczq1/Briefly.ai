@@ -16,5 +16,3 @@ for user in user_data:
     summaries = pipeline.run()
     print(summaries)
     email_handler.send(summaries)
-
-    print(f"Sent email to {user_email}")
